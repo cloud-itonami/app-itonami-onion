@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-onion
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamionionontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-onion")
+  (:iri-base "https://itonami.cloud/ns/itonami-onion-ontology#")
+
+  (class :itonami-onion-ontology/HermesProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-onion-ontology/DomainGovernedArtifact])
+    (:primary-key :itonami-onion-ontology/entityId)
+    (:required [:itonami-onion-ontology/entityId :itonami-onion-ontology/profileName :itonami-onion-ontology/soulDirective :itonami-onion-ontology/configYamlPath :itonami-onion-ontology/profileYamlPath :itonami-onion-ontology/isActive :itonami-onion-ontology/lastActivatedAt])
+    (:invariant "A HermesProfileSForm must declare exactly one SOUL directive and at least one skill reference; profile activation requires all referenced sk")
+    (:meaning "governed-agent-specification"))
+
+  (class :itonami-onion-ontology/HermesSkill
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-onion-ontology/DomainGovernedArtifact])
+    (:primary-key :itonami-onion-ontology/entityId)
+    (:required [:itonami-onion-ontology/entityId :itonami-onion-ontology/skillName :itonami-onion-ontology/skillMdPath :itonami-onion-ontology/referenceCount :itonami-onion-ontology/isMigrated :itonami-onion-ontology/lastMigratedAt])
+    (:invariant "A KotobaArtifactSForm must specify exactly one languageTarget; compiled artifacts must not have a null compiledAt timestamp.")
+    (:meaning "s-form-artifact-specification"))
+
+  (class :itonami-onion-ontology/KotobaArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-onion-ontology/DomainGovernedArtifact])
+    (:primary-key :itonami-onion-ontology/entityId)
+    (:required [:itonami-onion-ontology/entityId :itonami-onion-ontology/artifactName :itonami-onion-ontology/artifactType :itonami-onion-ontology/filePath :itonami-onion-ontology/languageTarget :itonami-onion-ontology/isCompiled :itonami-onion-ontology/compiledAt])
+    (:invariant "A MurakumoTierSForm must have nodeCount greater than zero; tiers with confidentialityLevel of tee-guest must reference a valid worktreeCatal")
+    (:meaning "edge-ring-tier-specification"))
+
+  (class :itonami-onion-ontology/MurakumoTier
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-onion-ontology/DomainGovernedArtifact])
+    (:primary-key :itonami-onion-ontology/entityId)
+    (:required [:itonami-onion-ontology/entityId :itonami-onion-ontology/tierName :itonami-onion-ontology/confidentialityLevel :itonami-onion-ontology/worktreeCatalogPath :itonami-onion-ontology/nodeCount :itonami-onion-ontology/lastProvisionedAt])
+    (:invariant "A HyakkaScoutSForm must have a non-empty sourceUrl; qualificationStatus transitions only from pending to qualified or rejected, never back.")
+    (:meaning "source-scout-run-specification"))
+
+  (class :itonami-onion-ontology/HyakkaSourceScout
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-onion-ontology/DomainGovernedArtifact])
+    (:primary-key :itonami-onion-ontology/entityId)
+    (:required [:itonami-onion-ontology/entityId :itonami-onion-ontology/runId :itonami-onion-ontology/sourceUrl :itonami-onion-ontology/scoutType :itonami-onion-ontology/qualificationStatus :itonami-onion-ontology/runStartedAt :itonami-onion-ontology/runCompletedAt])
+    (:invariant "A WasmModuleSForm must reference a valid wranglerConfigPath; modules with xrpcRouterEnabled true must include an xrpc-mcp-router-proxy sourc")
+    (:meaning "wasm-deployment-specification"))
+
+  (class :itonami-onion-ontology/WasmModule
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-onion-ontology/DomainGovernedArtifact])
+    (:primary-key :itonami-onion-ontology/entityId)
+    (:required [:itonami-onion-ontology/entityId :itonami-onion-ontology/moduleName :itonami-onion-ontology/buildToolchain :itonami-onion-ontology/wranglerConfigPath :itonami-onion-ontology/xrpcRouterEnabled :itonami-onion-ontology/lastDeployedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A WebAssembly module built from Kotoba or TypeScript sources, deployed via Wrangler to the edge runtime."))
+
+  (relation :itonami-onion-ontology/profileContainsSkill
+    (:from :itonami-onion-ontology/HermesProfile)
+    (:to :itonami-onion-ontology/HermesSkill)
+    (:foreign-key :itonami-onion-ontology/entityId))
+
+  (relation :itonami-onion-ontology/skillProducesArtifact
+    (:from :itonami-onion-ontology/HermesSkill)
+    (:to :itonami-onion-ontology/KotobaArtifact)
+    (:foreign-key :itonami-onion-ontology/entityId))
+
+  (relation :itonami-onion-ontology/murakumoTierHostsModule
+    (:from :itonami-onion-ontology/MurakumoTier)
+    (:to :itonami-onion-ontology/WasmModule)
+    (:foreign-key :itonami-onion-ontology/entityId))
+
+  (relation :itonami-onion-ontology/scoutRunBelongsToProfile
+    (:from :itonami-onion-ontology/HermesProfile)
+    (:to :itonami-onion-ontology/HyakkaSourceScout)
+    (:foreign-key :itonami-onion-ontology/entityId))
+
+  (relation :itonami-onion-ontology/artifactCompilesToModule
+    (:from :itonami-onion-ontology/KotobaArtifact)
+    (:to :itonami-onion-ontology/WasmModule)
+    (:foreign-key :itonami-onion-ontology/entityId))
+
+  (action :itonami-onion-ontology/activate-hermes-profile
+    (:target :itonami-onion-ontology/HermesProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isActive to true and records lastActivatedAt for a Hermes agent profile, enabling its skill set in the fleet."))
+
+  (action :itonami-onion-ontology/migrate-skill-to-kotoba
+    (:target :itonami-onion-ontology/HermesSkill)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Hermes skill as migrated to Kotoba S-form, sets isMigrated to true, and records the migration timestamp."))
+
+  (action :itonami-onion-ontology/provision-murakumo-tier
+    (:target :itonami-onion-ontology/MurakumoTier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates nodeCount and lastProvisionedAt for a Murakumo edge-ring tier, triggering edge-node allocation."))
+
+  (action :itonami-onion-ontology/qualify-hyakka-source
+    (:target :itonami-onion-ontology/HyakkaSourceScout)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates qualificationStatus of a Hyakka source-scout run record to qualified or rejected based on scout evaluation."))
+
+  (action :itonami-onion-ontology/deploy-wasm-module
+    (:target :itonami-onion-ontology/WasmModule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records lastDeployedAt timestamp and triggers Wrangler deployment for a WASM module to the edge runtime."))
+
+)
