@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-hermes-profile": {
       "apiName": "activate-hermes-profile",
-      "description": "Sets isActive to true and records lastActivatedAt for a Hermes agent profile, enabling its skill set in the fleet.",
+      "description": "Activates a Hermes profile in the fleet, updating lastActivatedAt and setting active=true.",
       "displayName": "Activate Hermes Profile",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "configYamlPath": {
+        "active": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Active",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConfigYamlPath",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -109,21 +118,21 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
         "lastActivatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -136,12 +145,12 @@
           "required": true,
           "typeClasses": []
         },
-        "profileYamlPath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProfileYamlPath",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +187,7 @@
     },
     "deploy-wasm-module": {
       "apiName": "deploy-wasm-module",
-      "description": "Records lastDeployedAt timestamp and triggers Wrangler deployment for a WASM module to the edge runtime.",
+      "description": "Deploys a compiled WASM module to the specified Murakumo tier, recording deployment timestamp.",
       "displayName": "Deploy WASM Module",
       "operations": [
         {
@@ -187,13 +196,22 @@
         }
       ],
       "parameters": {
-        "buildToolchain": {
+        "buildVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildToolchain",
+          "displayName": "BuildVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -203,6 +221,24 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deployed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Deployed",
+          "required": true,
+          "typeClasses": []
+        },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,12 +321,12 @@
             }
           }
         },
-        "lastDeployedAt": {
+        "kotodamaDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastDeployedAt",
+          "displayName": "KotodamaDigest",
           "required": false,
           "typeClasses": []
         },
@@ -301,6 +337,24 @@
           "description": "",
           "displayName": "ModuleName",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -320,24 +374,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wranglerConfigPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WranglerConfigPath",
-          "required": true,
-          "typeClasses": []
-        },
-        "xrpcRouterEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "XrpcRouterEnabled",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.deploy-wasm-module",
@@ -345,8 +381,8 @@
     },
     "migrate-skill-to-kotoba": {
       "apiName": "migrate-skill-to-kotoba",
-      "description": "Marks a Hermes skill as migrated to Kotoba S-form, sets isMigrated to true, and records the migration timestamp.",
-      "displayName": "Migrate Skill to Kotoba S-Form",
+      "description": "Marks a Hermes skill as migrated to Kotoba S-form and links it to the corresponding Kotoba artifact.",
+      "displayName": "Migrate Skill to Kotoba",
       "operations": [
         {
           "objectTypeApiName": "HermesSkill",
@@ -354,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,39 +488,48 @@
             }
           }
         },
-        "isMigrated": {
+        "kotobaMigrated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsMigrated",
-          "required": false,
+          "displayName": "KotobaMigrated",
+          "required": true,
           "typeClasses": []
         },
-        "lastMigratedAt": {
+        "lastRunAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastMigratedAt",
+          "displayName": "LastRunAt",
           "required": false,
           "typeClasses": []
         },
-        "referenceCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ReferenceCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "skillMdPath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SkillMdPath",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "skillCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SkillCategory",
           "required": true,
           "typeClasses": []
         },
@@ -512,7 +566,7 @@
     },
     "provision-murakumo-tier": {
       "apiName": "provision-murakumo-tier",
-      "description": "Updates nodeCount and lastProvisionedAt for a Murakumo edge-ring tier, triggering edge-node allocation.",
+      "description": "Provisions a new edge-computing tier in the Murakumo ring with confidential inference configuration.",
       "displayName": "Provision Murakumo Tier",
       "operations": [
         {
@@ -521,12 +575,21 @@
         }
       ],
       "parameters": {
-        "confidentialityLevel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConfidentialityLevel",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidentialInferenceEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ConfidentialInferenceEnabled",
           "required": true,
           "typeClasses": []
         },
@@ -619,22 +682,49 @@
             }
           }
         },
-        "lastProvisionedAt": {
+        "hostname": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Hostname",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provisionedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastProvisionedAt",
+          "displayName": "ProvisionedAt",
           "required": false,
           "typeClasses": []
         },
-        "nodeCount": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tierLevel": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "NodeCount",
-          "required": false,
+          "displayName": "TierLevel",
+          "required": true,
           "typeClasses": []
         },
         "tierName": {
@@ -663,15 +753,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "worktreeCatalogPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorktreeCatalogPath",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.provision-murakumo-tier",
@@ -679,7 +760,7 @@
     },
     "qualify-hyakka-source": {
       "apiName": "qualify-hyakka-source",
-      "description": "Updates qualificationStatus of a Hyakka source-scout run record to qualified or rejected based on scout evaluation.",
+      "description": "Updates the qualification score and run record for a discovered dark-web source.",
       "displayName": "Qualify Hyakka Source",
       "operations": [
         {
@@ -688,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -695,6 +785,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "discoveredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DiscoveredAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -777,39 +876,39 @@
             }
           }
         },
-        "qualificationStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "QualificationStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "runCompletedAt": {
+        "qualificationScore": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "RunCompletedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "runId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunId",
+          "displayName": "QualificationScore",
           "required": true,
           "typeClasses": []
         },
-        "runStartedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RunStartedAt",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runRecordId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunRecordId",
           "required": false,
           "typeClasses": []
         },
@@ -856,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-onion under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HermesProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -983,11 +1074,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "scoutRuns",
-          "cardinality": "MANY",
-          "displayName": "scoutRuns",
-          "linkTypeRid": "ri.HermesProfile.scout-run-belongs-to-profile.HyakkaSourceScout",
-          "objectTypeApiName": "HyakkaSourceScout",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-onion-ontology-to-repository-anchor.HermesProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-onion-ontology-to-canonical-parent.HermesProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -995,8 +1096,8 @@
         "aliases": [],
         "apiName": "HermesProfile",
         "datasources": [],
-        "description": "A Hermes autonomous-agent profile that defines a skill set, SOUL directive, and operational configuration for a specific mission domain.",
-        "displayName": "Hermes Agent Profile",
+        "description": "A Hermes agent profile that defines autonomous skill execution policies and SOUL directives for the Itonami fleet.",
+        "displayName": "Hermes Profile",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1005,12 +1106,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "configYamlPath": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.HermesProfile.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConfigYamlPath",
-            "rid": "ri.HermesProfile.configYamlPath",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HermesProfile.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1077,24 +1190,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.HermesProfile.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastActivatedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "LastActivatedAt",
             "rid": "ri.HermesProfile.lastActivatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HermesProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1113,12 +1226,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "profileYamlPath": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProfileYamlPath",
-            "rid": "ri.HermesProfile.profileYamlPath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HermesProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1171,7 +1284,7 @@
     "HermesSkill": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1180,9 +1293,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentProfile",
+          "apiName": "profile",
           "cardinality": "ONE",
-          "displayName": "parentProfile",
+          "displayName": "profile",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.HermesProfile.profile-contains-skill.HermesSkill",
           "objectTypeApiName": "HermesProfile",
@@ -1201,7 +1314,7 @@
         "aliases": [],
         "apiName": "HermesSkill",
         "datasources": [],
-        "description": "A discrete skill module within a Hermes profile, containing a SKILL.md definition and optional reference documents.",
+        "description": "A discrete skill unit within a Hermes profile, encapsulating autonomous task execution logic and reference documentation.",
         "displayName": "Hermes Skill",
         "icon": {
           "color": "#2D72D2",
@@ -1211,6 +1324,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HermesSkill.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1271,48 +1396,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMigrated": {
+          "kotobaMigrated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMigrated",
-            "rid": "ri.HermesSkill.isMigrated",
+            "displayName": "KotobaMigrated",
+            "rid": "ri.HermesSkill.kotobaMigrated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMigratedAt": {
+          "lastRunAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastMigratedAt",
-            "rid": "ri.HermesSkill.lastMigratedAt",
+            "displayName": "LastRunAt",
+            "rid": "ri.HermesSkill.lastRunAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referenceCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ReferenceCount",
-            "rid": "ri.HermesSkill.referenceCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "skillMdPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SkillMdPath",
-            "rid": "ri.HermesSkill.skillMdPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HermesSkill.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HermesSkill.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "skillCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SkillCategory",
+            "rid": "ri.HermesSkill.skillCategory",
             "status": {
               "type": "active"
             },
@@ -1365,29 +1502,19 @@
     "HyakkaSourceScout": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "parentProfile",
-          "cardinality": "ONE",
-          "displayName": "parentProfile",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HermesProfile.scout-run-belongs-to-profile.HyakkaSourceScout",
-          "objectTypeApiName": "HermesProfile",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "HyakkaSourceScout",
         "datasources": [],
-        "description": "A scouting run record produced by the Hyakka source-scout skill, tracking discovered dark-web sources and their qualification status.",
+        "description": "A scouting record tracking discovery of dark-web sources, sitelinks, and Wikidata class mappings for intelligence enrichment.",
         "displayName": "Hyakka Source Scout",
         "icon": {
           "color": "#2D72D2",
@@ -1397,12 +1524,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HyakkaSourceScout.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.HyakkaSourceScout.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "discoveredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DiscoveredAt",
+            "rid": "ri.HyakkaSourceScout.discoveredAt",
             "status": {
               "type": "active"
             },
@@ -1457,48 +1608,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qualificationStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "QualificationStatus",
-            "rid": "ri.HyakkaSourceScout.qualificationStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HyakkaSourceScout.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runCompletedAt": {
+          "qualificationScore": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "RunCompletedAt",
-            "rid": "ri.HyakkaSourceScout.runCompletedAt",
+            "displayName": "QualificationScore",
+            "rid": "ri.HyakkaSourceScout.qualificationScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.HyakkaSourceScout.runId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HyakkaSourceScout.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runStartedAt": {
+          "runRecordId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RunStartedAt",
-            "rid": "ri.HyakkaSourceScout.runStartedAt",
+            "displayName": "RunRecordId",
+            "rid": "ri.HyakkaSourceScout.runRecordId",
             "status": {
               "type": "active"
             },
@@ -1563,7 +1714,7 @@
     "KotobaArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1581,10 +1732,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "compiledModules",
+          "apiName": "qualifiedModules",
           "cardinality": "MANY",
-          "displayName": "compiledModules",
-          "linkTypeRid": "ri.KotobaArtifact.artifact-compiles-to-module.WasmModule",
+          "displayName": "qualifiedModules",
+          "linkTypeRid": "ri.KotobaArtifact.artifact-qualifies-module.WasmModule",
           "objectTypeApiName": "WasmModule",
           "status": "ACTIVE"
         }
@@ -1593,8 +1744,8 @@
         "aliases": [],
         "apiName": "KotobaArtifact",
         "datasources": [],
-        "description": "A Kotoba S-form specification artifact such as a .kotoba source file, JSON-LD schema, or migration manifest.",
-        "displayName": "Kotoba S-Form Artifact",
+        "description": "A Kotoba S-form specification artifact used for ontology definitions, capability extensions, and JVM render ports.",
+        "displayName": "Kotoba Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1627,12 +1778,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "compiledAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompiledAt",
-            "rid": "ri.KotobaArtifact.compiledAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1687,18 +1838,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FilePath",
-            "rid": "ri.KotobaArtifact.filePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1711,24 +1850,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompiled": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCompiled",
-            "rid": "ri.KotobaArtifact.isCompiled",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "languageTarget": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LanguageTarget",
-            "rid": "ri.KotobaArtifact.languageTarget",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.KotobaArtifact.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1769,7 +1920,7 @@
     "MurakumoTier": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1781,7 +1932,7 @@
           "apiName": "hostedModules",
           "cardinality": "MANY",
           "displayName": "hostedModules",
-          "linkTypeRid": "ri.MurakumoTier.murakumo-tier-hosts-module.WasmModule",
+          "linkTypeRid": "ri.MurakumoTier.tier-hosts-module.WasmModule",
           "objectTypeApiName": "WasmModule",
           "status": "ACTIVE"
         }
@@ -1790,8 +1941,8 @@
         "aliases": [],
         "apiName": "MurakumoTier",
         "datasources": [],
-        "description": "A tier within the Murakumo edge-ring architecture defining compute topology, confidentiality level, and worktree-git catalog scope.",
-        "displayName": "Murakumo Edge-Ring Tier",
+        "description": "A tiered edge-computing node in the Murakumo ring supporting confidential inference and worktree-git catalog operations.",
+        "displayName": "Murakumo Edge Tier",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1800,12 +1951,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidentialityLevel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConfidentialityLevel",
-            "rid": "ri.MurakumoTier.confidentialityLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoTier.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidentialInferenceEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ConfidentialInferenceEnabled",
+            "rid": "ri.MurakumoTier.confidentialInferenceEnabled",
             "status": {
               "type": "active"
             },
@@ -1872,24 +2035,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastProvisionedAt": {
+          "hostname": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastProvisionedAt",
-            "rid": "ri.MurakumoTier.lastProvisionedAt",
+            "displayName": "Hostname",
+            "rid": "ri.MurakumoTier.hostname",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeCount": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoTier.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provisionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProvisionedAt",
+            "rid": "ri.MurakumoTier.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoTier.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tierLevel": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "NodeCount",
-            "rid": "ri.MurakumoTier.nodeCount",
+            "displayName": "TierLevel",
+            "rid": "ri.MurakumoTier.tierLevel",
             "status": {
               "type": "active"
             },
@@ -1931,18 +2130,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "worktreeCatalogPath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorktreeCatalogPath",
-            "rid": "ri.MurakumoTier.worktreeCatalogPath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MurakumoTier",
@@ -1954,7 +2141,7 @@
     "WasmModule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1967,16 +2154,16 @@
           "cardinality": "ONE",
           "displayName": "hostingTier",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MurakumoTier.murakumo-tier-hosts-module.WasmModule",
+          "linkTypeRid": "ri.MurakumoTier.tier-hosts-module.WasmModule",
           "objectTypeApiName": "MurakumoTier",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceArtifact",
+          "apiName": "qualifyingArtifact",
           "cardinality": "ONE",
-          "displayName": "sourceArtifact",
+          "displayName": "qualifyingArtifact",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaArtifact.artifact-compiles-to-module.WasmModule",
+          "linkTypeRid": "ri.KotobaArtifact.artifact-qualifies-module.WasmModule",
           "objectTypeApiName": "KotobaArtifact",
           "status": "ACTIVE"
         }
@@ -1985,7 +2172,7 @@
         "aliases": [],
         "apiName": "WasmModule",
         "datasources": [],
-        "description": "A WebAssembly module built from Kotoba or TypeScript sources, deployed via Wrangler to the edge runtime.",
+        "description": "A compiled WebAssembly module built from ClojureScript/Kotoba sources for onion-layer crawl execution.",
         "displayName": "WASM Module",
         "icon": {
           "color": "#2D72D2",
@@ -1995,12 +2182,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildToolchain": {
+          "buildVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildToolchain",
-            "rid": "ri.WasmModule.buildToolchain",
+            "displayName": "BuildVersion",
+            "rid": "ri.WasmModule.buildVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmModule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2013,6 +2212,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.WasmModule.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Deployed",
+            "rid": "ri.WasmModule.deployed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.WasmModule.deployedAt",
             "status": {
               "type": "active"
             },
@@ -2067,12 +2290,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDeployedAt": {
+          "kotodamaDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastDeployedAt",
-            "rid": "ri.WasmModule.lastDeployedAt",
+            "displayName": "KotodamaDigest",
+            "rid": "ri.WasmModule.kotodamaDigest",
             "status": {
               "type": "active"
             },
@@ -2085,6 +2308,30 @@
             },
             "displayName": "ModuleName",
             "rid": "ri.WasmModule.moduleName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmModule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmModule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2114,30 +2361,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wranglerConfigPath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WranglerConfigPath",
-            "rid": "ri.WasmModule.wranglerConfigPath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "xrpcRouterEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "XrpcRouterEnabled",
-            "rid": "ri.WasmModule.xrpcRouterEnabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WasmModule",
@@ -2145,54 +2368,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOnionOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiOnionOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-onion-ontology-to-repository-anchor.HermesProfile",
+          "objectTypeApiName": "HermesProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOnionOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiOnionOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-onion-ontology-to-canonical-parent.HermesProfile",
+          "objectTypeApiName": "HermesProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOnion",
-    "description": "Ontology for the Itonami dark-web intelligence platform covering Hermes agent profiles, Kotoba S-form artifacts, Murakumo edge-ring tiers, and Hyakka source-scouting pipelines.",
-    "displayName": "Itonami Onion Domain Ontology",
+    "description": "Governed ontology for the Itonami dark-web intelligence platform covering Hermes profiles, Kotoba artifacts, Murakumo edge tiers, Hyakka source scouting, and WASM onion modules.",
+    "displayName": "Itonami Onion Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-onion-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

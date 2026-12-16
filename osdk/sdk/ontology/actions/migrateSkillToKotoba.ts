@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace migrateSkillToKotoba {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,32 @@ export namespace migrateSkillToKotoba {
       nullable: false;
       type: 'string';
     };
-    isMigrated: {
-      displayName: 'IsMigrated';
+    kotobaMigrated: {
+      displayName: 'KotobaMigrated';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastMigratedAt: {
-      displayName: 'LastMigratedAt';
+    lastRunAt: {
+      displayName: 'LastRunAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    referenceCount: {
-      displayName: 'ReferenceCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    skillMdPath: {
-      displayName: 'SkillMdPath';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    skillCategory: {
+      displayName: 'SkillCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,11 @@ export namespace migrateSkillToKotoba {
   };
 
   /**
-   * Marks a Hermes skill as migrated to Kotoba S-form, sets isMigrated to true, and records the migration timestamp.
+   * Marks a Hermes skill as migrated to Kotoba S-form and links it to the corresponding Kotoba artifact.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +113,15 @@ export namespace migrateSkillToKotoba {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMigrated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly kotobaMigrated: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastMigratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly referenceCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly skillMdPath: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly skillCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly skillName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace migrateSkillToKotoba {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a Hermes skill as migrated to Kotoba S-form, sets isMigrated to true, and records the migration timestamp.
+     * Marks a Hermes skill as migrated to Kotoba S-form and links it to the corresponding Kotoba artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: migrateSkillToKotoba.Params,
@@ -132,21 +148,23 @@ export namespace migrateSkillToKotoba {
 }
 
 /**
- * Marks a Hermes skill as migrated to Kotoba S-form, sets isMigrated to true, and records the migration timestamp.
+ * Marks a Hermes skill as migrated to Kotoba S-form and links it to the corresponding Kotoba artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMigrated]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastMigratedAt]
- * @param {ActionParam.PrimitiveType<"integer">} referenceCount
- * @param {ActionParam.PrimitiveType<"string">} skillMdPath
+ * @param {ActionParam.PrimitiveType<"boolean">} kotobaMigrated
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} skillCategory
  * @param {ActionParam.PrimitiveType<"string">} skillName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,8 +172,8 @@ export namespace migrateSkillToKotoba {
 export interface migrateSkillToKotoba extends ActionDefinition<migrateSkillToKotoba.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'migrateSkillToKotoba';
-    description: 'Marks a Hermes skill as migrated to Kotoba S-form, sets isMigrated to true, and records the migration timestamp.';
-    displayName: 'Migrate Skill to Kotoba S-Form';
+    description: 'Marks a Hermes skill as migrated to Kotoba S-form and links it to the corresponding Kotoba artifact.';
+    displayName: 'Migrate Skill to Kotoba';
     modifiedEntities: {
       HermesSkill: {
         created: true;

@@ -18,25 +18,33 @@ import type {
 
 export namespace HermesSkill {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMigrated'
-    | 'lastMigratedAt'
-    | 'referenceCount'
-    | 'skillMdPath'
+    | 'kotobaMigrated'
+    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'skillCategory'
     | 'skillName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentProfile: $SingleLinkAccessor<HermesProfile>;
     readonly producedArtifacts: KotobaArtifact.ObjectSet;
+    readonly profile: $SingleLinkAccessor<HermesProfile>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +78,33 @@ export namespace HermesSkill {
     /**
      *   property status: active
      *
-     *   display name: 'IsMigrated'
+     *   display name: 'KotobaMigrated'
      */
-    readonly isMigrated: $PropType['boolean'] | undefined;
+    readonly kotobaMigrated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMigratedAt'
+     *   display name: 'LastRunAt'
      */
-    readonly lastMigratedAt: $PropType['timestamp'] | undefined;
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferenceCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly referenceCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkillMdPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly skillMdPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SkillCategory'
+     */
+    readonly skillCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface HermesSkill extends $ObjectTypeDefinition {
     strictProps: HermesSkill.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HermesSkill';
-    description: 'A discrete skill module within a Hermes profile, containing a SKILL.md definition and optional reference documents.';
+    description: 'A discrete skill unit within a Hermes profile, encapsulating autonomous task execution logic and reference documentation.';
     displayName: 'Hermes Skill';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface HermesSkill extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProfile: $ObjectMetadata.Link<HermesProfile, false>;
       producedArtifacts: $ObjectMetadata.Link<KotobaArtifact, true>;
+      profile: $ObjectMetadata.Link<HermesProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +214,33 @@ export interface HermesSkill extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMigrated'
+       *   display name: 'KotobaMigrated'
        */
-      isMigrated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kotobaMigrated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMigratedAt'
+       *   display name: 'LastRunAt'
        */
-      lastMigratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferenceCount'
+       *   display name: 'OntologyVerificationState'
        */
-      referenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkillMdPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      skillMdPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SkillCategory'
+       */
+      skillCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

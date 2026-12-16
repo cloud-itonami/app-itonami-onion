@@ -11,16 +11,34 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployWasmModule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildToolchain: {
-      displayName: 'BuildToolchain';
+    buildVersion: {
+      displayName: 'BuildVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deployed: {
+      displayName: 'Deployed';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    deployedAt: {
+      displayName: 'DeployedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -47,16 +65,28 @@ export namespace deployWasmModule {
       nullable: false;
       type: 'string';
     };
-    lastDeployedAt: {
-      displayName: 'LastDeployedAt';
+    kotodamaDigest: {
+      displayName: 'KotodamaDigest';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     moduleName: {
       displayName: 'ModuleName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,27 +101,21 @@ export namespace deployWasmModule {
       nullable: false;
       type: 'string';
     };
-    wranglerConfigPath: {
-      displayName: 'WranglerConfigPath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    xrpcRouterEnabled: {
-      displayName: 'XrpcRouterEnabled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Records lastDeployedAt timestamp and triggers Wrangler deployment for a WASM module to the edge runtime.
+   * Deploys a compiled WASM module to the specified Murakumo tier, recording deployment timestamp.
    */
   export interface Params {
-    readonly buildToolchain: ActionParam.PrimitiveType<'string'>;
+    readonly buildVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deployed: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,23 +125,23 @@ export namespace deployWasmModule {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly kotodamaDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly moduleName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wranglerConfigPath: ActionParam.PrimitiveType<'string'>;
-
-    readonly xrpcRouterEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records lastDeployedAt timestamp and triggers Wrangler deployment for a WASM module to the edge runtime.
+     * Deploys a compiled WASM module to the specified Murakumo tier, recording deployment timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployWasmModule.Params,
@@ -132,29 +156,32 @@ export namespace deployWasmModule {
 }
 
 /**
- * Records lastDeployedAt timestamp and triggers Wrangler deployment for a WASM module to the edge runtime.
+ * Deploys a compiled WASM module to the specified Murakumo tier, recording deployment timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildToolchain
+ * @param {ActionParam.PrimitiveType<"string">} buildVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} deployed
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [kotodamaDigest]
  * @param {ActionParam.PrimitiveType<"string">} moduleName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} wranglerConfigPath
- * @param {ActionParam.PrimitiveType<"boolean">} [xrpcRouterEnabled]
  */
 export interface deployWasmModule extends ActionDefinition<deployWasmModule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployWasmModule';
-    description: 'Records lastDeployedAt timestamp and triggers Wrangler deployment for a WASM module to the edge runtime.';
+    description: 'Deploys a compiled WASM module to the specified Murakumo tier, recording deployment timestamp.';
     displayName: 'Deploy WASM Module';
     modifiedEntities: {
       WasmModule: {

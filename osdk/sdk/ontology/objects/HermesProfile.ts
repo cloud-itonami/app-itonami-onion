@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HermesSkill } from './HermesSkill.js';
-import type { HyakkaSourceScout } from './HyakkaSourceScout.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +19,24 @@ import type {
 
 export namespace HermesProfile {
   export type PropertyKeys =
-    | 'configYamlPath'
+    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'lastActivatedAt'
+    | 'ontologyVerificationState'
     | 'profileName'
-    | 'profileYamlPath'
+    | 'repositoryAnchorId'
     | 'soulDirective'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly scoutRuns: HyakkaSourceScout.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly skills: HermesSkill.ObjectSet;
   }
 
@@ -41,9 +44,15 @@ export namespace HermesProfile {
     /**
      *   property status: active
      *
-     *   display name: 'ConfigYamlPath'
+     *   display name: 'Active'
      */
-    readonly configYamlPath: $PropType['string'] | undefined;
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,15 +86,15 @@ export namespace HermesProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastActivatedAt'
      */
     readonly lastActivatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +104,9 @@ export namespace HermesProfile {
     /**
      *   property status: active
      *
-     *   display name: 'ProfileYamlPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileYamlPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +155,8 @@ export interface HermesProfile extends $ObjectTypeDefinition {
     strictProps: HermesProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HermesProfile';
-    description: 'A Hermes autonomous-agent profile that defines a skill set, SOUL directive, and operational configuration for a specific mission domain.';
-    displayName: 'Hermes Agent Profile';
+    description: 'A Hermes agent profile that defines autonomous skill execution policies and SOUL directives for the Itonami fleet.';
+    displayName: 'Hermes Profile';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,13 +164,14 @@ export interface HermesProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      scoutRuns: $ObjectMetadata.Link<HyakkaSourceScout, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       skills: $ObjectMetadata.Link<HermesSkill, true>;
     };
     pluralDisplayName: '';
@@ -171,9 +181,15 @@ export interface HermesProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfigYamlPath'
+       *   display name: 'Active'
        */
-      configYamlPath: $PropertyDef<'string', 'nullable', 'single'>;
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,15 +223,15 @@ export interface HermesProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastActivatedAt'
        */
       lastActivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +241,9 @@ export interface HermesProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProfileYamlPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileYamlPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

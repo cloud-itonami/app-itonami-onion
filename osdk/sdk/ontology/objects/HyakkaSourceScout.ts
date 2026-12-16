@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HermesProfile } from './HermesProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +16,43 @@ import type {
 
 export namespace HyakkaSourceScout {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'discoveredAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'qualificationStatus'
-    | 'runCompletedAt'
-    | 'runId'
-    | 'runStartedAt'
+    | 'ontologyVerificationState'
+    | 'qualificationScore'
+    | 'repositoryAnchorId'
+    | 'runRecordId'
     | 'scoutType'
     | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly parentProfile: $SingleLinkAccessor<HermesProfile>;
-  }
+  export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DiscoveredAt'
+     */
+    readonly discoveredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +80,27 @@ export namespace HyakkaSourceScout {
     /**
      *   property status: active
      *
-     *   display name: 'QualificationStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly qualificationStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunCompletedAt'
+     *   display name: 'QualificationScore'
      */
-    readonly runCompletedAt: $PropType['timestamp'] | undefined;
+    readonly qualificationScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunStartedAt'
+     *   display name: 'RunRecordId'
      */
-    readonly runStartedAt: $PropType['timestamp'] | undefined;
+    readonly runRecordId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +155,7 @@ export interface HyakkaSourceScout extends $ObjectTypeDefinition {
     strictProps: HyakkaSourceScout.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HyakkaSourceScout';
-    description: 'A scouting run record produced by the Hyakka source-scout skill, tracking discovered dark-web sources and their qualification status.';
+    description: 'A scouting record tracking discovery of dark-web sources, sitelinks, and Wikidata class mappings for intelligence enrichment.';
     displayName: 'Hyakka Source Scout';
     icon: {
       type: 'blueprint';
@@ -153,14 +164,12 @@ export interface HyakkaSourceScout extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      parentProfile: $ObjectMetadata.Link<HermesProfile, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -168,9 +177,21 @@ export interface HyakkaSourceScout extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DiscoveredAt'
+       */
+      discoveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,27 +219,27 @@ export interface HyakkaSourceScout extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QualificationStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      qualificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunCompletedAt'
+       *   display name: 'QualificationScore'
        */
-      runCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      qualificationScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunStartedAt'
+       *   display name: 'RunRecordId'
        */
-      runStartedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      runRecordId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

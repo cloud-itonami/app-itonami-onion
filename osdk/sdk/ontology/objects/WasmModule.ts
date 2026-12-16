@@ -18,37 +18,58 @@ import type {
 
 export namespace WasmModule {
   export type PropertyKeys =
-    | 'buildToolchain'
+    | 'buildVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployed'
+    | 'deployedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastDeployedAt'
+    | 'kotodamaDigest'
     | 'moduleName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wranglerConfigPath'
-    | 'xrpcRouterEnabled';
+    | 'validationDigest';
 
   export interface Links {
     readonly hostingTier: $SingleLinkAccessor<MurakumoTier>;
-    readonly sourceArtifact: $SingleLinkAccessor<KotobaArtifact>;
+    readonly qualifyingArtifact: $SingleLinkAccessor<KotobaArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildToolchain'
+     *   display name: 'BuildVersion'
      */
-    readonly buildToolchain: $PropType['string'] | undefined;
+    readonly buildVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Deployed'
+     */
+    readonly deployed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +97,27 @@ export namespace WasmModule {
     /**
      *   property status: active
      *
-     *   display name: 'LastDeployedAt'
+     *   display name: 'KotodamaDigest'
      */
-    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
+    readonly kotodamaDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ModuleName'
      */
     readonly moduleName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,18 +130,6 @@ export namespace WasmModule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WranglerConfigPath'
-     */
-    readonly wranglerConfigPath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'XrpcRouterEnabled'
-     */
-    readonly xrpcRouterEnabled: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface WasmModule extends $ObjectTypeDefinition {
     strictProps: WasmModule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WasmModule';
-    description: 'A WebAssembly module built from Kotoba or TypeScript sources, deployed via Wrangler to the edge runtime.';
+    description: 'A compiled WebAssembly module built from ClojureScript/Kotoba sources for onion-layer crawl execution.';
     displayName: 'WASM Module';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface WasmModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       hostingTier: $ObjectMetadata.Link<MurakumoTier, false>;
-      sourceArtifact: $ObjectMetadata.Link<KotobaArtifact, false>;
+      qualifyingArtifact: $ObjectMetadata.Link<KotobaArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,33 @@ export interface WasmModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildToolchain'
+       *   display name: 'BuildVersion'
        */
-      buildToolchain: $PropertyDef<'string', 'nullable', 'single'>;
+      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Deployed'
+       */
+      deployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +239,27 @@ export interface WasmModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastDeployedAt'
+       *   display name: 'KotodamaDigest'
        */
-      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      kotodamaDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ModuleName'
        */
       moduleName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,18 +272,6 @@ export interface WasmModule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WranglerConfigPath'
-       */
-      wranglerConfigPath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'XrpcRouterEnabled'
-       */
-      xrpcRouterEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.WasmModule';
     status: 'ACTIVE';

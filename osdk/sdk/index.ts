@@ -11,11 +11,13 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   HermesProfile,
   HermesSkill,
   HyakkaSourceScout,
   KotobaArtifact,
   MurakumoTier,
+  SekaiShushuDomain,
   WasmModule,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

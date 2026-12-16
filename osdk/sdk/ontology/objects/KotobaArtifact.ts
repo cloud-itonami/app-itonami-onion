@@ -20,21 +20,21 @@ export namespace KotobaArtifact {
   export type PropertyKeys =
     | 'artifactName'
     | 'artifactType'
-    | 'compiledAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filePath'
     | 'governanceStatus'
-    | 'isCompiled'
-    | 'languageTarget'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly compiledModules: WasmModule.ObjectSet;
     readonly producingSkill: $SingleLinkAccessor<HermesSkill>;
+    readonly qualifiedModules: WasmModule.ObjectSet;
   }
 
   export interface Props {
@@ -53,9 +53,9 @@ export namespace KotobaArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +83,27 @@ export namespace KotobaArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
-     */
-    readonly filePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompiled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompiled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LanguageTarget'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly languageTarget: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +146,8 @@ export interface KotobaArtifact extends $ObjectTypeDefinition {
     strictProps: KotobaArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaArtifact';
-    description: 'A Kotoba S-form specification artifact such as a .kotoba source file, JSON-LD schema, or migration manifest.';
-    displayName: 'Kotoba S-Form Artifact';
+    description: 'A Kotoba S-form specification artifact used for ontology definitions, capability extensions, and JVM render ports.';
+    displayName: 'Kotoba Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +155,14 @@ export interface KotobaArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      compiledModules: $ObjectMetadata.Link<WasmModule, true>;
       producingSkill: $ObjectMetadata.Link<HermesSkill, false>;
+      qualifiedModules: $ObjectMetadata.Link<WasmModule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -183,9 +183,9 @@ export interface KotobaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'CanonicalTargetId'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +213,27 @@ export interface KotobaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
-       */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompiled'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompiled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LanguageTarget'
+       *   display name: 'RepositoryAnchorId'
        */
-      languageTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

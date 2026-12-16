@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-onion under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objHermesProfile = defineObject({
   apiName: "HermesProfile",
-  displayName: "Hermes Agent Profile",
-  pluralDisplayName: "Hermes Agent Profiles",
-  description: "A Hermes autonomous-agent profile that defines a skill set, SOUL directive, and operational configuration for a specific mission domain.",
+  displayName: "Hermes Profile",
+  pluralDisplayName: "Hermes Profiles",
+  description: "A Hermes agent profile that defines autonomous skill execution policies and SOUL directives for the Itonami fleet.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,15 @@ export const objHermesProfile = defineObject({
     entityId: str(),
     profileName: str(),
     soulDirective: str(),
-    configYamlPath: str(),
-    profileYamlPath: str(),
-    isActive: bool(),
+    active: bool(),
     lastActivatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +154,23 @@ export const objHermesSkill = defineObject({
   apiName: "HermesSkill",
   displayName: "Hermes Skill",
   pluralDisplayName: "Hermes Skills",
-  description: "A discrete skill module within a Hermes profile, containing a SKILL.md definition and optional reference documents.",
+  description: "A discrete skill unit within a Hermes profile, encapsulating autonomous task execution logic and reference documentation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     skillName: str(),
-    skillMdPath: str(),
-    referenceCount: int(),
-    isMigrated: bool(),
-    lastMigratedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    skillCategory: str(),
+    kotobaMigrated: bool(),
+    lastRunAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,9 +178,9 @@ export const objHermesSkill = defineObject({
 
 export const objKotobaArtifact = defineObject({
   apiName: "KotobaArtifact",
-  displayName: "Kotoba S-Form Artifact",
-  pluralDisplayName: "Kotoba S-Form Artifacts",
-  description: "A Kotoba S-form specification artifact such as a .kotoba source file, JSON-LD schema, or migration manifest.",
+  displayName: "Kotoba Artifact",
+  pluralDisplayName: "Kotoba Artifacts",
+  description: "A Kotoba S-form specification artifact used for ontology definitions, capability extensions, and JVM render ports.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -141,14 +188,14 @@ export const objKotobaArtifact = defineObject({
     entityId: str(),
     artifactName: str(),
     artifactType: str(),
-    filePath: str(),
-    languageTarget: str(),
-    isCompiled: bool(),
-    compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,23 +203,26 @@ export const objKotobaArtifact = defineObject({
 
 export const objMurakumoTier = defineObject({
   apiName: "MurakumoTier",
-  displayName: "Murakumo Edge-Ring Tier",
-  pluralDisplayName: "Murakumo Edge-Ring Tiers",
-  description: "A tier within the Murakumo edge-ring architecture defining compute topology, confidentiality level, and worktree-git catalog scope.",
+  displayName: "Murakumo Edge Tier",
+  pluralDisplayName: "Murakumo Edge Tiers",
+  description: "A tiered edge-computing node in the Murakumo ring supporting confidential inference and worktree-git catalog operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     tierName: str(),
-    confidentialityLevel: str(),
-    worktreeCatalogPath: str(),
-    nodeCount: int(),
-    lastProvisionedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    tierLevel: int(),
+    confidentialInferenceEnabled: bool(),
+    provisionedAt: ts(),
+    hostname: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,22 +232,24 @@ export const objHyakkaSourceScout = defineObject({
   apiName: "HyakkaSourceScout",
   displayName: "Hyakka Source Scout",
   pluralDisplayName: "Hyakka Source Scouts",
-  description: "A scouting run record produced by the Hyakka source-scout skill, tracking discovered dark-web sources and their qualification status.",
+  description: "A scouting record tracking discovery of dark-web sources, sitelinks, and Wikidata class mappings for intelligence enrichment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    runId: str(),
     sourceUrl: str(),
     scoutType: str(),
-    qualificationStatus: str(),
-    runStartedAt: ts(),
-    runCompletedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    qualificationScore: dbl(),
+    runRecordId: str(),
+    discoveredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,21 +259,24 @@ export const objWasmModule = defineObject({
   apiName: "WasmModule",
   displayName: "WASM Module",
   pluralDisplayName: "WASM Modules",
-  description: "A WebAssembly module built from Kotoba or TypeScript sources, deployed via Wrangler to the edge runtime.",
+  description: "A compiled WebAssembly module built from ClojureScript/Kotoba sources for onion-layer crawl execution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     moduleName: str(),
-    buildToolchain: str(),
-    wranglerConfigPath: str(),
-    xrpcRouterEnabled: bool(),
-    lastDeployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    buildVersion: str(),
+    deployed: bool(),
+    kotodamaDigest: str(),
+    deployedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -241,9 +296,9 @@ export const linkProfileContainsSkill = defineLink({
   toMany: {
     object: objHermesSkill,
     metadata: {
-      apiName: "parentProfile",
-      displayName: "parentProfile",
-      pluralDisplayName: "parentProfile",
+      apiName: "profile",
+      displayName: "profile",
+      pluralDisplayName: "profile",
       visibility: "NORMAL",
     },
   },
@@ -273,8 +328,8 @@ export const linkSkillProducesArtifact = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMurakumoTierHostsModule = defineLink({
-  apiName: "murakumoTierHostsModule",
+export const linkTierHostsModule = defineLink({
+  apiName: "tierHostsModule",
   one: {
     object: objMurakumoTier,
     metadata: {
@@ -296,120 +351,86 @@ export const linkMurakumoTierHostsModule = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkScoutRunBelongsToProfile = defineLink({
-  apiName: "scoutRunBelongsToProfile",
-  one: {
-    object: objHermesProfile,
-    metadata: {
-      apiName: "scoutRuns",
-      displayName: "scoutRuns",
-      pluralDisplayName: "scoutRuns",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHyakkaSourceScout,
-    metadata: {
-      apiName: "parentProfile",
-      displayName: "parentProfile",
-      pluralDisplayName: "parentProfile",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkArtifactCompilesToModule = defineLink({
-  apiName: "artifactCompilesToModule",
+export const linkArtifactQualifiesModule = defineLink({
+  apiName: "artifactQualifiesModule",
   one: {
     object: objKotobaArtifact,
     metadata: {
-      apiName: "compiledModules",
-      displayName: "compiledModules",
-      pluralDisplayName: "compiledModules",
+      apiName: "qualifiedModules",
+      displayName: "qualifiedModules",
+      pluralDisplayName: "qualifiedModules",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objWasmModule,
     metadata: {
-      apiName: "sourceArtifact",
-      displayName: "sourceArtifact",
-      pluralDisplayName: "sourceArtifact",
+      apiName: "qualifyingArtifact",
+      displayName: "qualifyingArtifact",
+      pluralDisplayName: "qualifyingArtifact",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiOnionOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOnionOntologyGovernedRecords",
+      displayName: "itonamiOnionOntologyGovernedRecords",
+      pluralDisplayName: "itonamiOnionOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHermesProfile,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiOnionOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOnionOntologyDomainItems",
+      displayName: "itonamiOnionOntologyDomainItems",
+      pluralDisplayName: "itonamiOnionOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHermesProfile,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionActivateHermesProfile = defineCreateObjectAction({
   objectType: objHermesProfile,
   apiName: "activate-hermes-profile",
   displayName: "Activate Hermes Profile",
-  description: "Sets isActive to true and records lastActivatedAt for a Hermes agent profile, enabling its skill set in the fleet.",
+  description: "Activates a Hermes profile in the fleet, updating lastActivatedAt and setting active=true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     profileName: reqStr(),
     soulDirective: reqStr(),
-    configYamlPath: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionMigrateSkillToKotoba = defineCreateObjectAction({
-  objectType: objHermesSkill,
-  apiName: "migrate-skill-to-kotoba",
-  displayName: "Migrate Skill to Kotoba S-Form",
-  description: "Marks a Hermes skill as migrated to Kotoba S-form, sets isMigrated to true, and records the migration timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    skillName: reqStr(),
-    skillMdPath: reqStr(),
-    referenceCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionProvisionMurakumoTier = defineCreateObjectAction({
-  objectType: objMurakumoTier,
-  apiName: "provision-murakumo-tier",
-  displayName: "Provision Murakumo Tier",
-  description: "Updates nodeCount and lastProvisionedAt for a Murakumo edge-ring tier, triggering edge-node allocation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    tierName: reqStr(),
-    confidentialityLevel: reqStr(),
-    worktreeCatalogPath: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionQualifyHyakkaSource = defineCreateObjectAction({
-  objectType: objHyakkaSourceScout,
-  apiName: "qualify-hyakka-source",
-  displayName: "Qualify Hyakka Source",
-  description: "Updates qualificationStatus of a Hyakka source-scout run record to qualified or rejected based on scout evaluation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    runId: reqStr(),
-    sourceUrl: reqStr(),
-    scoutType: reqStr(),
+    active: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -422,13 +443,70 @@ export const actionDeployWasmModule = defineCreateObjectAction({
   objectType: objWasmModule,
   apiName: "deploy-wasm-module",
   displayName: "Deploy WASM Module",
-  description: "Records lastDeployedAt timestamp and triggers Wrangler deployment for a WASM module to the edge runtime.",
+  description: "Deploys a compiled WASM module to the specified Murakumo tier, recording deployment timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     moduleName: reqStr(),
-    buildToolchain: reqStr(),
-    wranglerConfigPath: reqStr(),
+    buildVersion: reqStr(),
+    deployed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionMigrateSkillToKotoba = defineCreateObjectAction({
+  objectType: objHermesSkill,
+  apiName: "migrate-skill-to-kotoba",
+  displayName: "Migrate Skill to Kotoba",
+  description: "Marks a Hermes skill as migrated to Kotoba S-form and links it to the corresponding Kotoba artifact.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    skillName: reqStr(),
+    skillCategory: reqStr(),
+    kotobaMigrated: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionProvisionMurakumoTier = defineCreateObjectAction({
+  objectType: objMurakumoTier,
+  apiName: "provision-murakumo-tier",
+  displayName: "Provision Murakumo Tier",
+  description: "Provisions a new edge-computing tier in the Murakumo ring with confidential inference configuration.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    tierName: reqStr(),
+    tierLevel: reqInt(),
+    confidentialInferenceEnabled: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionQualifyHyakkaSource = defineCreateObjectAction({
+  objectType: objHyakkaSourceScout,
+  apiName: "qualify-hyakka-source",
+  displayName: "Qualify Hyakka Source",
+  description: "Updates the qualification score and run record for a discovered dark-web source.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sourceUrl: reqStr(),
+    scoutType: reqStr(),
+    qualificationScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

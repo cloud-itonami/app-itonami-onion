@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateHermesProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    configYamlPath: {
-      displayName: 'ConfigYamlPath';
+    active: {
+      displayName: 'Active';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,17 +53,17 @@ export namespace activateHermesProfile {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     lastActivatedAt: {
       displayName: 'LastActivatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     profileName: {
       displayName: 'ProfileName';
@@ -65,8 +71,8 @@ export namespace activateHermesProfile {
       nullable: false;
       type: 'string';
     };
-    profileYamlPath: {
-      displayName: 'ProfileYamlPath';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +98,12 @@ export namespace activateHermesProfile {
   };
 
   /**
-   * Sets isActive to true and records lastActivatedAt for a Hermes agent profile, enabling its skill set in the fleet.
+   * Activates a Hermes profile in the fleet, updating lastActivatedAt and setting active=true.
    */
   export interface Params {
-    readonly configYamlPath: ActionParam.PrimitiveType<'string'>;
+    readonly active: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,13 +115,13 @@ export namespace activateHermesProfile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly lastActivatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly profileName: ActionParam.PrimitiveType<'string'>;
 
-    readonly profileYamlPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly soulDirective: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +133,7 @@ export namespace activateHermesProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to true and records lastActivatedAt for a Hermes agent profile, enabling its skill set in the fleet.
+     * Activates a Hermes profile in the fleet, updating lastActivatedAt and setting active=true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateHermesProfile.Params,
@@ -140,22 +148,23 @@ export namespace activateHermesProfile {
 }
 
 /**
- * Sets isActive to true and records lastActivatedAt for a Hermes agent profile, enabling its skill set in the fleet.
+ * Activates a Hermes profile in the fleet, updating lastActivatedAt and setting active=true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} configYamlPath
+ * @param {ActionParam.PrimitiveType<"boolean">} active
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} profileName
- * @param {ActionParam.PrimitiveType<"string">} [profileYamlPath]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} soulDirective
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +172,7 @@ export namespace activateHermesProfile {
 export interface activateHermesProfile extends ActionDefinition<activateHermesProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateHermesProfile';
-    description: 'Sets isActive to true and records lastActivatedAt for a Hermes agent profile, enabling its skill set in the fleet.';
+    description: 'Activates a Hermes profile in the fleet, updating lastActivatedAt and setting active=true.';
     displayName: 'Activate Hermes Profile';
     modifiedEntities: {
       HermesProfile: {

@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace provisionMurakumoTier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidentialityLevel: {
-      displayName: 'ConfidentialityLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidentialInferenceEnabled: {
+      displayName: 'ConfidentialInferenceEnabled';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,16 +53,34 @@ export namespace provisionMurakumoTier {
       nullable: false;
       type: 'string';
     };
-    lastProvisionedAt: {
-      displayName: 'LastProvisionedAt';
+    hostname: {
+      displayName: 'Hostname';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    nodeCount: {
-      displayName: 'NodeCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    tierLevel: {
+      displayName: 'TierLevel';
+      multiplicity: false;
+      nullable: false;
       type: 'integer';
     };
     tierName: {
@@ -77,19 +101,15 @@ export namespace provisionMurakumoTier {
       nullable: false;
       type: 'string';
     };
-    worktreeCatalogPath: {
-      displayName: 'WorktreeCatalogPath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Updates nodeCount and lastProvisionedAt for a Murakumo edge-ring tier, triggering edge-node allocation.
+   * Provisions a new edge-computing tier in the Murakumo ring with confidential inference configuration.
    */
   export interface Params {
-    readonly confidentialityLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidentialInferenceEnabled: ActionParam.PrimitiveType<'boolean'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +121,27 @@ export namespace provisionMurakumoTier {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastProvisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hostname?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nodeCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tierLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly tierName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly worktreeCatalogPath: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates nodeCount and lastProvisionedAt for a Murakumo edge-ring tier, triggering edge-node allocation.
+     * Provisions a new edge-computing tier in the Murakumo ring with confidential inference configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: provisionMurakumoTier.Params,
@@ -132,29 +156,32 @@ export namespace provisionMurakumoTier {
 }
 
 /**
- * Updates nodeCount and lastProvisionedAt for a Murakumo edge-ring tier, triggering edge-node allocation.
+ * Provisions a new edge-computing tier in the Murakumo ring with confidential inference configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} confidentialityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} confidentialInferenceEnabled
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastProvisionedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [nodeCount]
+ * @param {ActionParam.PrimitiveType<"string">} [hostname]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [provisionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} tierLevel
  * @param {ActionParam.PrimitiveType<"string">} tierName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} worktreeCatalogPath
  */
 export interface provisionMurakumoTier extends ActionDefinition<provisionMurakumoTier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'provisionMurakumoTier';
-    description: 'Updates nodeCount and lastProvisionedAt for a Murakumo edge-ring tier, triggering edge-node allocation.';
+    description: 'Provisions a new edge-computing tier in the Murakumo ring with confidential inference configuration.';
     displayName: 'Provision Murakumo Tier';
     modifiedEntities: {
       MurakumoTier: {

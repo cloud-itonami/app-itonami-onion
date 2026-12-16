@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-onion-v1",
   "ontologyApiName": "cloudItonamiAppItonamiOnion",
-  "ontologySha256": "bf19cf0b7d066bddb330b45fc7819634872920c715f3c232ee68409425c64b65",
-  "ontologyMetadataSha256": "21f4b7d13e3d2f17ddfc89a3c25682c7766cd7ff956184752c94b97136b2e33e",
-  "sdkTreeSha256": "f1c525e4c28d7aee4c19be47906709521173a2cde3bad8177ddd859a659c5379",
-  "fileCount": 19,
+  "ontologySha256": "9e0d32298a715fa9860752f172273233985fe831a80d025e66ced6f6340febac",
+  "ontologyMetadataSha256": "7f03b2d648708aa59f206dc97f7d3b3b1856a743f300c650b87461dc349ef677",
+  "sdkTreeSha256": "99ff0480265b1ddd301593f09aed86dcfbd296aaa0ae017c4a7ca3fa2bfc420b",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "45a0b6f1e93ecd13456735988531668ddb1b30cb462093520976495574566bbe"
+      "sha256": "992ec47765dd5903824b085bdeadbe4949711018bbc9b03608b258d243011d03"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/activateHermesProfile.ts",
-      "sha256": "31016ac4a987a17121cd1f1e4e5170bc5134a1986a8c470d39c78b00eb400387"
+      "sha256": "2f104106d7fc2a1314b69a6e03a6ccf5c7a8d3410f8a74ee842200b5886c954b"
     },
     {
       "path": "sdk/ontology/actions/deployWasmModule.ts",
-      "sha256": "c742c53e4dbc3fd67ada235a056a7c5ab060434e487eecbffb650caf458f1144"
+      "sha256": "22fe3054e182610354f6bb06b372a299f73de85ce0ea9a8ab61a9d36c95cf15b"
     },
     {
       "path": "sdk/ontology/actions/migrateSkillToKotoba.ts",
-      "sha256": "dc414bc685cd0d763f04b402496781b3a13b7966492553b4419b299685766e0b"
+      "sha256": "3c44d93359815fa348ae05cc645fb64e94a98ec5b78f5df2626a0c6d12b90dcd"
     },
     {
       "path": "sdk/ontology/actions/provisionMurakumoTier.ts",
-      "sha256": "abfc7f286641b95157675f6073b4b5cfd87e79279d51fb338dd03c38c0fef060"
+      "sha256": "f25792501f113d9f2d3a4a58070b8929f83b4a1a7ee478e3bdabf26c1922237f"
     },
     {
       "path": "sdk/ontology/actions/qualifyHyakkaSource.ts",
-      "sha256": "0a424ca703b8acd00e4c9e7416b36e95a971b73c1654c9aa705ddfc7da9b9aed"
+      "sha256": "37a5f0286e5a49de4e61c934f63597091cebc6fa9482a3851cc97df3af253824"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "fe09fa088ec35fc26a9c810c9f0c9640500507a649a731f80d485a1bc2f88ca1"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "92c6f4d99264b86df73b9597295189622a52dddedbf1796357457805373226ac"
+      "sha256": "b0fba5cbf12880ae135d8f85b31d8e20d3c23c0475872bebe769a0ea01ab806a"
     },
     {
       "path": "sdk/ontology/objects/HermesProfile.ts",
-      "sha256": "6b3c463f5575b5707ae091d9bd555dcca1942bc16d0b883bd96e0b62f561e57a"
+      "sha256": "aa2f597b6122aa4e1505ac026b2009f474a5125c6d528f75744b7c34afaf11c1"
     },
     {
       "path": "sdk/ontology/objects/HermesSkill.ts",
-      "sha256": "9b567698ed7eff6f36d464145ffd0b120399b91a4facd9053a5eb2dd1164db96"
+      "sha256": "c0dbdbdf1c57853f46821c3124abe6c610e94839d9d7a5c9104ea7e74445f801"
     },
     {
       "path": "sdk/ontology/objects/HyakkaSourceScout.ts",
-      "sha256": "f20d1195495d6cfd8b690a400b2befa0f1d5ff8cc979d4d874f160718a98c59d"
+      "sha256": "e9b0a5eefe0523cbdb36fde62a049d39e88bfa99ffdff8c4ec93724350e58621"
     },
     {
       "path": "sdk/ontology/objects/KotobaArtifact.ts",
-      "sha256": "ad4b5cf8aae0b300ae4470047bde5a54f99d328cac01a9885e360b4d4838339f"
+      "sha256": "e1bad0315c1f5fee3d5a077589b7385405e2f841f6e58dd06688c4871dc3a527"
     },
     {
       "path": "sdk/ontology/objects/MurakumoTier.ts",
-      "sha256": "c059de867fcdf9ec4da1b7131996447f1bfc51a877c09a796bcae470685a5269"
+      "sha256": "3fcfd1015a4a2f0ac7c7bc61f533011c6a85d9413db9541cb3136a375b4dd6fc"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "18c6de179e133e3a52ea77d0ef48325f73e2a604160437829740c1dc2802a2fd"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "9dc196c8711b1c6c80cb300086d72fd5f5c64bffcb67b66ab5235a45d02af5a5"
     },
     {
       "path": "sdk/ontology/objects/WasmModule.ts",
-      "sha256": "4dbedc337c98ebed0d614faea272f96ae269a1e44de4f39dc0ceaaa3602f23a0"
+      "sha256": "9f9661f078178924379c5d8d4f8f97da31bc54d5af54992434c9a618833cf105"
     },
     {
       "path": "sdk/ontology/queries.ts",
