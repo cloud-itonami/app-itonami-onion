@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace qualifyHyakkaSource {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    discoveredAt: {
+      displayName: 'DiscoveredAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,29 +53,29 @@ export namespace qualifyHyakkaSource {
       nullable: false;
       type: 'string';
     };
-    qualificationStatus: {
-      displayName: 'QualificationStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    runCompletedAt: {
-      displayName: 'RunCompletedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    runId: {
-      displayName: 'RunId';
+    qualificationScore: {
+      displayName: 'QualificationScore';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
-    runStartedAt: {
-      displayName: 'RunStartedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    runRecordId: {
+      displayName: 'RunRecordId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     scoutType: {
       displayName: 'ScoutType';
@@ -92,10 +104,14 @@ export namespace qualifyHyakkaSource {
   };
 
   /**
-   * Updates qualificationStatus of a Hyakka source-scout run record to qualified or rejected based on scout evaluation.
+   * Updates the qualification score and run record for a discovered dark-web source.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly discoveredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,13 +121,13 @@ export namespace qualifyHyakkaSource {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly qualificationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runCompletedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly qualificationScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runStartedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly runRecordId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly scoutType: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace qualifyHyakkaSource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates qualificationStatus of a Hyakka source-scout run record to qualified or rejected based on scout evaluation.
+     * Updates the qualification score and run record for a discovered dark-web source.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: qualifyHyakkaSource.Params,
@@ -140,21 +156,23 @@ export namespace qualifyHyakkaSource {
 }
 
 /**
- * Updates qualificationStatus of a Hyakka source-scout run record to qualified or rejected based on scout evaluation.
+ * Updates the qualification score and run record for a discovered dark-web source.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [discoveredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [qualificationStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} [runCompletedAt]
- * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"timestamp">} [runStartedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} qualificationScore
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [runRecordId]
  * @param {ActionParam.PrimitiveType<"string">} scoutType
  * @param {ActionParam.PrimitiveType<"string">} sourceUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +181,7 @@ export namespace qualifyHyakkaSource {
 export interface qualifyHyakkaSource extends ActionDefinition<qualifyHyakkaSource.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'qualifyHyakkaSource';
-    description: 'Updates qualificationStatus of a Hyakka source-scout run record to qualified or rejected based on scout evaluation.';
+    description: 'Updates the qualification score and run record for a discovered dark-web source.';
     displayName: 'Qualify Hyakka Source';
     modifiedEntities: {
       HyakkaSourceScout: {

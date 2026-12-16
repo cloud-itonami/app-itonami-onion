@@ -17,18 +17,21 @@ import type {
 
 export namespace MurakumoTier {
   export type PropertyKeys =
-    | 'confidentialityLevel'
+    | 'canonicalTargetId'
+    | 'confidentialInferenceEnabled'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastProvisionedAt'
-    | 'nodeCount'
+    | 'hostname'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'repositoryAnchorId'
+    | 'tierLevel'
     | 'tierName'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'worktreeCatalogPath';
+    | 'validationDigest';
 
   export interface Links {
     readonly hostedModules: WasmModule.ObjectSet;
@@ -38,9 +41,15 @@ export namespace MurakumoTier {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidentialityLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidentialityLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidentialInferenceEnabled'
+     */
+    readonly confidentialInferenceEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +83,33 @@ export namespace MurakumoTier {
     /**
      *   property status: active
      *
-     *   display name: 'LastProvisionedAt'
+     *   display name: 'Hostname'
      */
-    readonly lastProvisionedAt: $PropType['timestamp'] | undefined;
+    readonly hostname: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvisionedAt'
+     */
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TierLevel'
+     */
+    readonly tierLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace MurakumoTier {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorktreeCatalogPath'
-     */
-    readonly worktreeCatalogPath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +158,8 @@ export interface MurakumoTier extends $ObjectTypeDefinition {
     strictProps: MurakumoTier.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoTier';
-    description: 'A tier within the Murakumo edge-ring architecture defining compute topology, confidentiality level, and worktree-git catalog scope.';
-    displayName: 'Murakumo Edge-Ring Tier';
+    description: 'A tiered edge-computing node in the Murakumo ring supporting confidential inference and worktree-git catalog operations.';
+    displayName: 'Murakumo Edge Tier';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,10 +167,10 @@ export interface MurakumoTier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       hostedModules: $ObjectMetadata.Link<WasmModule, true>;
@@ -161,9 +182,15 @@ export interface MurakumoTier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidentialityLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      confidentialityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidentialInferenceEnabled'
+       */
+      confidentialInferenceEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +224,33 @@ export interface MurakumoTier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastProvisionedAt'
+       *   display name: 'Hostname'
        */
-      lastProvisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hostname: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeCount'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvisionedAt'
+       */
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TierLevel'
+       */
+      tierLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +269,6 @@ export interface MurakumoTier extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorktreeCatalogPath'
-       */
-      worktreeCatalogPath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MurakumoTier';
     status: 'ACTIVE';
